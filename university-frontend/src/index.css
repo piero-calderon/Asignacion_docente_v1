@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body { @apply bg-slate-50 text-slate-900 antialiased; }
+}
+
+@layer components {
+  .skeleton { @apply animate-pulse rounded-lg bg-slate-200; }
+  .card { @apply rounded-lg border border-slate-200 bg-white shadow-sm; }
+  .btn-primary {
+    @apply rounded-lg bg-institutional px-4 py-2 font-medium text-white shadow-sm transition hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 transition hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700;
+  }
+  .input-base {
+    @apply w-full rounded-lg border border-slate-300 px-4 py-2.5 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100;
+  }
+  .select-base {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+  .institutional-panel {
+    background:
+      radial-gradient(circle at top left, rgba(206, 31, 72, 0.14), transparent 28rem),
+      linear-gradient(135deg, #ffffff 0%, #fff7f9 42%, #f8fafc 100%);
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { @apply bg-slate-100; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
