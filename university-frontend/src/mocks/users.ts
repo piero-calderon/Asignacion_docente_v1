@@ -9,7 +9,7 @@ export const mockUsers: MockUser[] = [
     id: 'user-001',
     username: 'amache',
     password: '123456',
-    fullName: 'Ana Mache',
+    fullName: 'Amache',
     email: 'amache@universidad.edu',
     role: 'academic_head',
     token: 'mock-token-amache',
