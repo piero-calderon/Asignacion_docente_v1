@@ -1,4 +1,4 @@
-import { Eye } from 'lucide-react';
+import { Eye, Trash2 } from 'lucide-react';
 import type { CourseStatusOption } from '../services/courseService';
 import type { Course, Teacher } from '../types';
 import { TeacherSelect } from './TeacherSelect';
@@ -13,6 +13,7 @@ interface CourseTableProps {
   onStatusChange?: (courseId: string, status: CourseStatusOption['value']) => void;
   onViewDetail?: (courseId: string) => void;
   onDownloadReport?: (teacherId: string | null) => void;
+  onDelete?: (courseId: string) => void;
   readOnly?: boolean;
   showReportAction?: boolean;
   emptyMessage?: string;
@@ -28,6 +29,7 @@ export function CourseTable({
   onStatusChange,
   onViewDetail,
   onDownloadReport,
+  onDelete,
   readOnly = false,
   showReportAction = false,
   emptyMessage = 'No hay cursos para mostrar.',
@@ -53,21 +55,32 @@ export function CourseTable({
         <table className="min-w-full divide-y divide-slate-200 text-sm">
           <thead className="bg-slate-950 text-left text-xs font-semibold uppercase tracking-wide text-white">
             <tr>
+              <th className="px-4 py-3">Código</th>
               <th className="px-4 py-3">Curso</th>
               <th className="px-4 py-3">Docente</th>
               <th className="px-4 py-3">Aula</th>
+              <th className="px-4 py-3 text-center">Créditos</th>
               <th className="px-4 py-3">Estado</th>
               {onViewDetail ? <th className="px-4 py-3 text-right">Acción</th> : null}
+              {onDelete ? <th className="px-4 py-3 text-right">Eliminar</th> : null}
               {showReportAction ? <th className="px-4 py-3 text-right">Reporte</th> : null}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {courses.map((course) => (
               <tr key={course.id} className="transition hover:bg-primary-50/50">
-                <td className="min-w-64 px-4 py-3">
-                  <p className="font-semibold text-slate-950">{course.name}</p>
-                  <p className="mt-0.5 text-xs font-medium text-slate-500">{course.code}</p>
+
+                {/* CÓDIGO */}
+                <td className="whitespace-nowrap px-4 py-3 text-xs font-medium text-slate-500">
+                  {course.code}
                 </td>
+
+                {/* NOMBRE */}
+                <td className="min-w-48 px-4 py-3">
+                  <p className="font-semibold text-slate-950">{course.name}</p>
+                </td>
+
+                {/* DOCENTE */}
                 <td className="min-w-48 px-4 py-3">
                   {readOnly ? (
                     <span className="text-slate-700">
@@ -83,6 +96,8 @@ export function CourseTable({
                     />
                   )}
                 </td>
+
+                {/* AULA */}
                 <td className="min-w-36 whitespace-nowrap px-4 py-3 text-slate-700">
                   {readOnly ? (
                     <span>{course.classroom}</span>
@@ -101,6 +116,13 @@ export function CourseTable({
                     </select>
                   )}
                 </td>
+
+                {/* CRÉDITOS */}
+                <td className="whitespace-nowrap px-4 py-3 text-center text-slate-700">
+                  {course.credits}
+                </td>
+
+                {/* ESTADO */}
                 <td className="whitespace-nowrap px-4 py-3">
                   {readOnly ? (
                     <span
@@ -136,6 +158,8 @@ export function CourseTable({
                     </select>
                   )}
                 </td>
+
+                {/* VER DETALLE */}
                 {onViewDetail ? (
                   <td className="whitespace-nowrap px-4 py-3 text-right">
                     <button
@@ -149,6 +173,23 @@ export function CourseTable({
                     </button>
                   </td>
                 ) : null}
+
+                {/* ELIMINAR */}
+                {onDelete ? (
+                  <td className="whitespace-nowrap px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 text-red-500 transition hover:bg-red-50"
+                      onClick={() => onDelete(course.id)}
+                      aria-label={`Eliminar ${course.name}`}
+                      title="Eliminar curso"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </td>
+                ) : null}
+
+                {/* REPORTE */}
                 {showReportAction ? (
                   <td className="whitespace-nowrap px-4 py-3 text-right">
                     <button
@@ -161,6 +202,7 @@ export function CourseTable({
                     </button>
                   </td>
                 ) : null}
+
               </tr>
             ))}
           </tbody>
